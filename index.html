@@ -1,0 +1,52 @@
+
+​<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Amona</title>
+<style>
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Amona</title>
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #180908, #381814);
+  overflow: hidden;
+  color: #fffbdf;
+  font-family: sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+.content { text-align: center; font-size: 2rem; z-index: 1; }
+span { position: absolute; top: -20px; font-size: 22px; animation: fall linear infinite; user-select: none; }
+@keyframes fall {
+  0% { transform: translateY(0) rotate(0deg); }
+  100% { transform: translateY(105vh) rotate(360deg); }
+}
+</style>
+</head>
+<body>
+<div class="content">
+  <p>يا المنڨوبية تاعي 😂❤️</p>
+</div>
+<script>
+const types = ['❄', '❤️', '😂'];
+function createItem() {
+  const span = document.createElement('span');
+  span.textContent = types[Math.floor(Math.random() * types.length)];
+  span.style.left = Math.random() * 100 + 'vw';
+  span.style.animationDuration = (Math.random() * 5 + 5) + 's';
+  span.style.opacity = Math.random() * 0.7 + 0.3;
+  document.body.appendChild(span);
+  setTimeout(() => span.remove(), 10000);
+}
+setInterval(createItem, 300);
+</script>
+</body>
+</html>
